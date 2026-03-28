@@ -73,13 +73,14 @@ class GeneralUserController extends Controller
             return response()->json(
                 [
                     'message'=>'ログイン失敗',
-                    
+                    'status'=>500
                 ],500
             );
         }
         return response()->json([
             'message'=>'ログイン成功',
-            'data'=>$generalUser->name
+            'data'=>$generalUser->name,
+            'status'=>200
         ],200);
     }
 }
