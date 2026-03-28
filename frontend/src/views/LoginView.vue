@@ -27,6 +27,10 @@ const submit = async()=>{
         })
         const data = await response.json()
         console.log('ログイン成功: ', data.data)
+        if(data.status !== 200){
+            alert('ログイン失敗')
+            return
+        }
         // 商品画面へ遷移
         router.push('/products')
     }catch(error){
