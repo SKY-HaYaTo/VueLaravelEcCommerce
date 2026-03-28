@@ -1,0 +1,16 @@
+frontend
+  src
+    components
+      HeaderBar.vue
+    router
+      index.ts
+    views
+      HomeView.vue
+      ProductsView.vue
+      CartView.vue
+      AboutView.vue
+      LoginView.vue
+      RegisterView.vue
+    App.vue
+    main.ts
+    package.json

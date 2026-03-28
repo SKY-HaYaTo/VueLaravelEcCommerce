@@ -1,0 +1,54 @@
+```mermaid
+erDiagram
+    GENERAL_CUSTOMERS ||--o{ ORDERS : places
+    ORDERS ||--|{ ITEMS : contains
+    PRODUCTS ||--o{ ITEMS : included_in
+
+    ADMIN_USERS {
+        varchar id PK
+        varchar name
+        varchar email
+        varchar password
+        boolean is_admin
+        datetime created_at
+        datetime updated_at
+    }
+
+    GENERAL_CUSTOMERS {
+        int id PK
+        varchar name
+        varchar email
+        varchar password
+        varchar role
+        int balance
+        datetime created_at
+        datetime updated_at
+    }
+
+    ORDERS {
+        int id PK
+        int customer_id FK
+        int total
+        datetime created_at
+        datetime updated_at
+    }
+
+    ITEMS {
+        int id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        int price
+        datetime created_at
+        datetime updated_at
+    }
+
+    PRODUCTS {
+        int id PK
+        varchar name
+        varchar description
+        varchar image
+        int price
+        datetime created_at
+        datetime updated_at
+    }

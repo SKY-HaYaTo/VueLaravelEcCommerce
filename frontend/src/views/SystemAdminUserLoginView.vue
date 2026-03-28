@@ -1,0 +1,66 @@
+<script setup lang="ts">
+/**
+ * システム管理者のログイン画面
+ */
+import { ref } from 'vue'
+
+const email = ref('')
+const password = ref('')
+
+// バリデーションチェック
+const required = (v: string)=>!!v || '必須項目です'
+const submit = async()=>{
+    try{
+        const formData = new FormData()
+        
+        if(email.value === '' || password.value === ''){
+            alert('メールアドレスもしくはパスワードが空です')
+            return
+        }
+
+        formData.append('email', email.value)
+        formData.append('password', password.value)
+
+        const response = await fetch('http://localhost:8000/api/adminUserLogin',{
+            method:'POST',
+            body:formData
+        })
+        const data = await response.json()
+        alert(data.data.user.name + 'さんのログインに成功しました。');
+        console.log('ログイン成功: ', data)
+    }catch(error){
+        console.log('エラー');
+    }
+}
+const handleReset = ()=>{
+    email.value = ''
+    password.value = ''
+}
+
+</script>
+<template>
+    <form @submit.prevent="submit">
+        <!--メールアドレス-->
+        <v-text-field variant="outlined"
+            v-model="email"
+            :rules="[required]"
+            label="メールアドレス"
+        >
+        </v-text-field>
+        <!--上限の間隔-->
+        <div class="my-5" />
+        <!--パスワード-->
+        <v-text-field variant="outlined"
+            v-model="password"
+            :rules="[required]"
+            type="password"
+            label="パスワード"
+        ></v-text-field>
+        <v-btn type="submit">
+            ログイン
+        </v-btn>
+        <v-btn @click="handleReset">
+            クリア
+        </v-btn>
+    </form>
+</template>

@@ -1,0 +1,333 @@
+[AdminUserModel.php]
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class AdminUserModel extends Model
+{
+    use HasFactory;
+    protected $keyType = 'string'; // 主キーの型を文字列に変更
+    public $incrementing = false; // 自動インクリメントを無効化
+
+    // ID
+    public function getId(): string
+    {
+        return $this->attributes['id'];
+    }
+
+    public function setId(string $id)
+    {
+        $this->attributes['id'] = $id;
+    }
+    // name
+    public function getName(): string
+    {
+        return $this->attributes['name'];
+    }
+
+    public function setName(string $name)
+    {
+        $this->attributes['name'] = $name;
+    }
+
+    // email
+    public function getEmail(): string
+    {
+        return $this->attributes['email'];
+    }
+
+    public function setEmail(string $email)
+    {
+        $this->attributes['email'] = $email;
+    }
+    // password
+    public function getPassword(): string
+    {
+        return $this->attributes['password'];
+    }
+
+    public function setPassword(string $password)
+    {
+        $this->attributes['password'] = $password;
+    }
+    // 管理者権限
+    public function getIsAdmin(): bool
+    {
+        return $this->attributes['is_admin'];
+    }
+
+    public function setIsAdmin(bool $is_admin)
+    {
+        $this->attributes['is_admin'] = $is_admin;
+    }
+}
+---------------------------------------------------------
+[GeneralUserModel.php]
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class GeneralUserModel extends Model
+{
+    use HasFactory;
+    // ID
+    public function getId():int
+    {
+        return $this->attributes['id'];
+    }
+
+    public function setId(int $id)
+    {
+        $this->attributes['id'] = $id;
+    }
+    // name
+    public function getName():string
+    {
+        return $this->attributes['name'];
+    }
+
+    public function setName(string $name)
+    {
+        $this->attributes['name'] = $name;
+    }
+    // email
+    public function getEmail():string
+    {
+        return $this->attributes['email'];
+    }
+
+    public function setEmail(string $email)
+    {
+        $this->attributes['email'] = $email;
+    }
+    // password
+    public function getPassword():string
+    {
+        return $this->attributes['password'];
+    }
+
+    public function setPassword(string $password)
+    {
+        $this->attributes['password'] = $password;
+    }
+    // role
+    public function getRole():string
+    {
+        return $this->attributes['role'];
+    }
+
+    public function setRole(string $role)
+    {
+        $this->attributes['role'] = $role;
+    }
+}
+---------------------------------------------------
+[OrderModel.php]
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\GeneralUserModel; // 追加
+use App\Models\ItemModel; // 追加
+
+class OrderModel extends Model
+{
+    use HasFactory;
+    // ID
+    public function getId(): string
+    {
+        return $this->attributes['id'];
+    }
+
+    public function setId(string $id)
+    {
+        $this->attributes['id'] = $id;
+    }
+    // total
+    public function getTotal(): int
+    {
+        return $this->attributes['total'];
+    }
+
+    public function setTotal(int $total)
+    {
+        $this->attributes['total'] = $total;
+    }
+
+    public function generalUser()
+    {
+        return $this->belongsTo(GeneralUserModel::class);
+    }
+
+    public function getGeneralUser(): GeneralUserModel
+    {
+        return $this->generalUser;
+    }
+
+    public function setGeneralUser(GeneralUserModel $generalUser)
+    {
+        $this->generalUser = $generalUser;
+    }
+
+    public function items()
+    {
+        return $this->hasMany(ItemModel::class);
+    }
+
+    public function getItems(): ItemModel
+    {
+        return $this->items;
+    }
+
+    public function setItems(ItemModel $items)
+    {
+        $this->items = $items;
+    }
+}
+----------------------------------------------------
+[ItemModel.php]
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\ProductModel; // 追加
+use App\Models\OrderModel; // 追加
+
+class ItemModel extends Model
+{
+    use HasFactory;
+    // ID
+    public function getId(): string
+    {
+        return $this->attributes['id'];
+    }
+
+    public function setId(string $id)
+    {
+        $this->attributes['id'] = $id;
+    }
+    // quantity
+    public function getQuantity(): int
+    {
+        return $this->attributes['quantity'];
+    }
+
+    public function setQuantity(int $quantity)
+    {
+        $this->attributes['quantity'] = $quantity;
+    }
+    // price
+    public function getPrice(): int
+    {
+        return $this->attributes['price'];
+    }
+
+    public function setPrice(int $price)
+    {
+        $this->attributes['price'] = $price;
+    }
+
+    public function order()
+    {
+        return $this->belongsTo(OrderModel::class);
+    }
+
+    public function getOrder(): OrderModel
+    {
+        return $this->order;
+    }
+
+    public function setOrder(OrderModel $order)
+    {
+        $this->order = $order;
+    }
+
+    public function product()
+    {
+        return $this->belongsTo(ProductModel::class);
+    }
+
+    public function getProduct(): ProductModel
+    {
+        return $this->product;
+    }
+
+    public function setProduct(ProductModel $product)
+    {
+        $this->product = $product;
+    }
+}
+-------------------------------------------------------
+[ProductModel.php]
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ProductModel extends Model
+{
+    use HasFactory;
+    // ID
+    public function getId(): string
+    {
+        return $this->attributes['id'];
+    }
+
+    public function setId(string $id)
+    {
+        $this->attributes['id'] = $id;
+    }
+    // name
+    public function getName(): string
+    {
+        return $this->attributes['name'];
+    }
+
+    public function setName(string $name)
+    {
+        $this->attributes['name'] = $name;
+    }
+    // description
+    public function getDescription(): string
+    {
+        return $this->attributes['description'];
+    }
+
+    public function setDescription(string $description)
+    {
+        $this->attributes['description'] = $description;
+    }
+    // image
+    public function getImage(): string
+    {
+        return $this->attributes['image'];
+    }
+
+    public function setImage(string $image)
+    {
+        $this->attributes['image'] = $image;
+    }
+    // price
+    public function getPrice(): int
+    {
+        return $this->attributes['price'];
+    }
+
+    public function setPrice(int $price)
+    {
+        $this->attributes['price'] = $price;
+    }
+}
+
