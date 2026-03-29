@@ -30,3 +30,5 @@ Route::get('/product/{id}',[ProductController::class, 'readProductById']);
 Route::get('/productAllRead',[ProductController::class, 'readAllProducts']);
 Route::post('/generalUserRegister',[GeneralUserController::class, 'generalUserRegister']);
 Route::post('/generalUserLogin', [GeneralUserController::class, 'loginGeneralUser']);
+//Route::get('/me', [GeneralUserController::class, 'me']);
+Route::middleware('auth:sanctum')->get('/me', [GeneralUserController::class, 'me']);

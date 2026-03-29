@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log; // ログ処理追加
 use App\Services\PasswordService;// パスワードハッシュ化クラスを追加
 use App\Models\GeneralUserModel;// 一般ユーザーモデルクラスを追加
 use App\Services\GeneralUserService; // 一般ユーザサービスクラスを追加
+use Illuminate\Support\Facades\Auth;    // Auth認証を追加
 
 class GeneralUserController extends Controller
 {
@@ -65,6 +66,32 @@ class GeneralUserController extends Controller
         // 一般消費者モデルクラスからemailのキーを使ってデータを取得する
         $generalUser = $this->generalUserService->getGeneralUserByEmail($email);
         
+        if(!$generalUser){
+            return response()->json([
+                'message' => 'ユーザなし'
+            ], 404);
+        }
+
+        if(!password_verify($password, $generalUser->password)){
+            return response()->json(['message' => 'ログイン失敗'], 401);
+        }
+        Log::debug('78行目');
+        // ログイン状態をセッションに保存
+        //Auth::login($generalUser);
+        Log::debug('81行目');
+        // セッションID再生成（セキュリティ対策）
+        //$request->session()->regenerate();
+        Log::debug('84行目');
+        // ログイン成功後
+        $token = $generalUser->createToken('api-token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'ログイン成功',
+            'user' => $generalUser->name,
+            'status' => 201
+        ]);
+        
+        /*
         $hashedPassword = $generalUser->password;
         // パスワードの照合
         $comparePasswordResult = $this->passwordService->comparePassword($password, $hashedPassword);
@@ -77,10 +104,29 @@ class GeneralUserController extends Controller
                 ],500
             );
         }
+
         return response()->json([
             'message'=>'ログイン成功',
             'data'=>$generalUser->name,
             'status'=>200
         ],200);
+        */
+    }
+    
+    // ログイン状態確認
+    public function me(Request $request)
+    {
+        return response()->json([
+            'user' => Auth::user()
+        ]);
+    }
+
+    // ログアウト
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return response()->json(['message' => 'ログアウト']);
     }
 }

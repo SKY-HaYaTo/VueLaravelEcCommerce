@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+//use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable; // Auth認証を追加
+use Laravel\Sanctum\HasApiTokens; // APIトークンを追加
 
-class GeneralUserModel extends Model
+class GeneralUserModel extends Authenticatable // (元)class GeneralUserModel extends Model
 {
+    use HasApiTokens;
     protected $table = 'general_customers';
 
     protected $fillable = [
