@@ -21,13 +21,18 @@ const submit = async()=>{
         formData.append('email', email.value)
         formData.append('password', password.value)
 
+        await fetch('http://localhost:8000/sanctum/csrf-cookie', {
+            credentials: 'include'
+        })
+
         const response = await fetch('http://localhost:8000/api/generalUserLogin',{
             method:'POST',
-            body:formData
+            body:formData,
+            credentials: 'include' // ★これ必須
         })
         const data = await response.json()
         console.log('ログイン成功: ', data.data)
-        if(data.status !== 200){
+        if(data.status !== 201){
             alert('ログイン失敗')
             return
         }
