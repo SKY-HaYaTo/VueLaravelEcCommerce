@@ -13,6 +13,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router' // ルーティング機能を追加
 import '@mdi/font/css/materialdesignicons.css' // アイコンフォント(MDI)を追加
+import { createPinia } from 'pinia' // Piniaを追加
 
 // インポートしたコンポーネントとディレクティブを設定としてVueインスタンスを生成
 const vuetify = createVuetify({
@@ -20,7 +21,9 @@ const vuetify = createVuetify({
     directives,
 })
 
-createApp(App).use(router).use(vuetify).mount('#app'); // ルーティング機能を追加
+const pinia = createPinia() // Piniaインスタンスを追加
+
+createApp(App).use(router).use(vuetify).use(pinia).mount('#app'); // ルーティング機能を追加
 
 /*
 import './assets/main.css'

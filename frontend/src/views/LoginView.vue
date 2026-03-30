@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth' //PiniaモジュールAuth関数を追加
 
 const router = useRouter()
 
@@ -37,7 +38,12 @@ const submit = async()=>{
             return
         }
         // ローカルストレージへ保存
-        localStorage.setItem('token', data.token)
+        //localStorage.setItem('token', data.token)
+        
+        // useAuthStoreインスタンスを定義する
+        const auth = useAuthStore()
+        // ログイン成功後
+        auth.login(data.token)
         // 商品画面へ遷移
         router.push('/products')
     }catch(error){
