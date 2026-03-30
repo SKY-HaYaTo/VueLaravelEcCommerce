@@ -59,6 +59,7 @@ class GeneralUserController extends Controller
     // 一般ユーザのログイン処理
     public function loginGeneralUser(Request $request)
     {
+        
         Log::info('一般ユーザーのリクエスト情報は:', $request->all());
         $email = $request->input('email');
         $password = $request->input('password');
@@ -75,21 +76,17 @@ class GeneralUserController extends Controller
         if(!password_verify($password, $generalUser->password)){
             return response()->json(['message' => 'ログイン失敗'], 401);
         }
-        Log::debug('78行目');
-        // ログイン状態をセッションに保存
-        //Auth::login($generalUser);
-        Log::debug('81行目');
-        // セッションID再生成（セキュリティ対策）
-        //$request->session()->regenerate();
-        Log::debug('84行目');
+        
         // ログイン成功後
         $token = $generalUser->createToken('api-token')->plainTextToken;
 
         return response()->json([
             'message' => 'ログイン成功',
             'user' => $generalUser->name,
-            'status' => 201
+            'status' => 201,
+            'token' => $token
         ]);
+        
         
         /*
         $hashedPassword = $generalUser->password;
@@ -116,9 +113,16 @@ class GeneralUserController extends Controller
     // ログイン状態確認
     public function me(Request $request)
     {
+        if(!Auth::check()){
+            return response()->json([
+                'message' => '未認証'
+            ],401);
+        }
+        
         return response()->json([
             'user' => Auth::user()
-        ]);
+        ],200);
+        
     }
 
     // ログアウト

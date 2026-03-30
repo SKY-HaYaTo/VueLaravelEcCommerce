@@ -36,6 +36,8 @@ const submit = async()=>{
             alert('ログイン失敗')
             return
         }
+        // ローカルストレージへ保存
+        localStorage.setItem('token', data.token)
         // 商品画面へ遷移
         router.push('/products')
     }catch(error){
