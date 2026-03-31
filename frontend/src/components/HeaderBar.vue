@@ -5,7 +5,8 @@
         <v-spaver />
         <!-- 右端メニュー -->
         <v-btn text to="/">Home</v-btn>
-        <v-btn text to="/products">Products</v-btn>
+        <!--<v-btn text to="/products">Products</v-btn>-->
+        <v-btn text @click="$router.push('/products')">Products</v-btn>
         <v-btn text to="/cart">Cart</v-btn>
         <v-btn text to="/about">About</v-btn>
 

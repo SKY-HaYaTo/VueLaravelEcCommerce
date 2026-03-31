@@ -12,6 +12,7 @@ const routes = [
     { path: '/systemCreateProduct', component: () => import('@/views/SystemCreateProductView.vue') },
     { path: '/systemEditProduct/:id', component: () => import('@/views/SystemEditProductView.vue') },
     { path: '/systemAllReadProducts', component: () => import('@/views/SystemReadProductListView.vue') },
+    { path: '/productDetail/:id', component: () => import('@/views/ProductDetailView.vue') },
 ]
 
 export default createRouter({
